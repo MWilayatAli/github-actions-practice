@@ -1,19 +1,25 @@
 name: My First Workflow
 
-on:
- push: 
-   branches: [ main ]
+on: push
+ 
+   
  
 
 jobs:
  build-and-test:
    runs-on: ubuntu-latest
+    steps:
+      - name: Check my code
+        uses: actions/checkout@v7
 
-   steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      -name: check html file exists or not
+       run: test -f index.html
 
-    - name: Check files and system 
-      run: |
-        echo "Hello from Github Actions!"
-        ls -la
+  #  steps:
+  #   - name: Checkout code
+  #     uses: actions/checkout@v4
+
+  #   - name: Check files and system 
+  #     run: |
+  #       echo "Hello from Github Actions!"
+  #       ls -la
