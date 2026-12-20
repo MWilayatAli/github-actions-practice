@@ -2,18 +2,15 @@ name: My First Workflow
 
 on: push
  
-   
- 
+  jobs:
+    build-and-test:
+     runs-on: ubuntu-latest
+      steps:
+        - name: Check my code
+          uses: actions/checkout@v7
 
-jobs:
- build-and-test:
-   runs-on: ubuntu-latest
-    steps:
-      - name: Check my code
-        uses: actions/checkout@v7
-
-      -name: check html file exists or not
-       run: test -f index.html
+        - name: check html file exists or not
+          run: test -f index.html
 
   #  steps:
   #   - name: Checkout code
